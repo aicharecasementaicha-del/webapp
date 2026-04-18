@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   GLOBAL STYLES - ABOU MALIKI MULTI-SERVICE
+   ============================================ */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+}
+
+@layer components {
+  /* ---- Navbar ---- */
+  .nav-link {
+    @apply relative text-white/90 font-medium transition-all duration-300 hover:text-gold-400 py-1;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gold-400 transition-all duration-300;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* ---- Buttons ---- */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand-600 text-white font-semibold px-6 py-3 rounded-lg
+           transition-all duration-300 hover:bg-brand-700 hover:-translate-y-0.5 hover:shadow-brand-lg
+           active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 text-dark-900
+           font-bold px-6 py-3 rounded-lg transition-all duration-300 hover:from-gold-600 hover:to-gold-500
+           hover:-translate-y-0.5 hover:shadow-gold active:translate-y-0 focus:outline-none;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center gap-3 bg-[#25D366] text-white font-bold px-7 py-3.5 rounded-xl
+           transition-all duration-300 hover:bg-[#1DA851] hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(37,211,102,0.4)]
+           active:translate-y-0 focus:outline-none;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-white text-white font-semibold px-6 py-3
+           rounded-lg transition-all duration-300 hover:bg-white hover:text-brand-700 hover:-translate-y-0.5
+           active:translate-y-0 focus:outline-none;
+  }
+
+  /* ---- Cards ---- */
+  .service-card {
+    @apply bg-white rounded-2xl shadow-lg p-8 border border-gray-100 transition-all duration-500
+           hover:shadow-brand-lg hover:-translate-y-2 hover:border-brand-200 cursor-pointer;
+  }
+
+  .service-card-icon {
+    @apply w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center
+           text-white mb-6 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3;
+  }
+
+  /* ---- Section ---- */
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-black text-brand-800 font-display;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-gray-500 mt-4 max-w-2xl mx-auto;
+  }
+
+  .section-badge {
+    @apply inline-flex items-center gap-2 bg-brand-50 text-brand-600 font-semibold text-sm
+           px-4 py-2 rounded-full mb-4 border border-brand-100;
+  }
+
+  /* ---- Gold separator ---- */
+  .gold-separator {
+    @apply w-20 h-1 bg-gradient-to-r from-gold-500 to-gold-300 rounded-full mx-auto my-4;
+  }
+
+  .gold-separator-left {
+    @apply w-20 h-1 bg-gradient-to-r from-gold-500 to-gold-300 rounded-full my-4;
+  }
+
+  /* ---- Stat card ---- */
+  .stat-card {
+    @apply text-center p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20
+           hover:bg-white/15 transition-all duration-300;
+  }
+
+  /* ---- Contact form ---- */
+  .form-input {
+    @apply w-full bg-white border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800
+           placeholder-gray-400 transition-all duration-300 focus:outline-none focus:border-brand-500
+           focus:shadow-[0_0_0_4px_rgba(46,107,67,0.1)];
+  }
+
+  /* ---- Gallery item ---- */
+  .gallery-item {
+    @apply relative overflow-hidden rounded-2xl cursor-pointer;
+  }
+
+  .gallery-item img {
+    @apply w-full h-full object-cover transition-all duration-700 group-hover:scale-110;
+  }
+
+  .gallery-overlay {
+    @apply absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-800/30 to-transparent
+           opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end p-6;
+  }
+}
+
+@layer utilities {
+  /* Gradient text */
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-brand-400 to-gold-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 bg-clip-text text-transparent;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e5a35;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #103e2a;
+  }
+
+  /* Custom selection */
+  ::selection {
+    background: #2e6b43;
+    color: white;
+  }
+
+  /* Backdrop blur support */
+  .glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Animated gradient border */
+  .animated-border {
+    position: relative;
+    border-radius: 1rem;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #2e6b43, #c8a84b, #2e6b43) border-box;
+    border: 2px solid transparent;
+  }
+
+  /* WhatsApp pulse */
+  .whatsapp-pulse::before {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-[#25D366] opacity-50 animate-ping;
+  }
+}
